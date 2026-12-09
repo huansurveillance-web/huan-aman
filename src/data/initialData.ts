@@ -4,7 +4,7 @@ export const INITIAL_COMPANY_STATS: CompanyStats = {
   yearsInBusiness: 3,
   sitesCompleted: 90,
   sectorsServed: 12,
-  karachiResolutionHours: "24–36",
+  karachiResolutionHours: "12–24",
   uptimeSLA: "99.8%",
   activeClients: 120,
   ntnNumber: "8392014-7 (Registered FBR Entity)",
@@ -98,7 +98,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       'Customer Foot-Traffic Heatmap & Line Crossing Alarms',
       'Tamper & Video Loss Alert to Owner Phone',
       'Synchronized Multi-Camera Playback',
-      'Karachi 24-36hr Priority Support Included'
+      'Karachi 12-24hr Priority Support Included'
     ],
     imageUrl: 'https://images.unsplash.com/photo-1541888946425-d0fbb18086f6?auto=format&fit=crop&w=800&q=80',
     badge: 'Commercial Pick',
@@ -402,7 +402,7 @@ export const INITIAL_SERVICES = [
       'Encrypted remote monitoring and centralized video management (VMS)'
     ],
     idealFor: 'Commercial facilities, retail outlets, manufacturing sites, and high-density residential properties.',
-    slaNote: 'Guaranteed 24–36 hour on-site resolution for service requests anywhere in Karachi.'
+    slaNote: 'Guaranteed 12–24 hour on-site resolution for service requests anywhere in Karachi.'
   },
   {
     id: 'fiber-cctv-solutions',
@@ -549,10 +549,10 @@ export const INITIAL_SERVICES = [
       'Unified software integration of CCTV, access control, intercoms, and intrusion alarms',
       'Scheduled preventive maintenance audits, lens cleaning, and focus calibration',
       'Storage integrity verification, firmware security patches, and PSU health checks',
-      'Fixed Karachi SLA: Dedicated service engineer on-site in 24–36 hours with standby loaner units'
+      'Fixed Karachi SLA: Dedicated service engineer on-site in 12–24 hours with standby loaner units'
     ],
     idealFor: 'All commercial, industrial, and institutional facilities requiring zero-downtime security assurance.',
-    slaNote: 'Karachi 24–36hr resolution contract with priority emergency dispatch.'
+    slaNote: 'Karachi 12–24hr resolution contract with priority emergency dispatch.'
   }
 ];
 
@@ -671,22 +671,22 @@ HUAN Surveillance provides complete optical network design, trenching, fusion sp
   },
   {
     id: 'blog-2',
-    slug: 'karachi-24-36-hour-service-guarantee-guide',
-    title: 'The Karachi 24–36 Hour Service Guarantee: Why Rapid Resolution Matters for Security',
-    excerpt: 'A broken security camera is a security breach waiting to happen. Discover how HUAN Surveillance enforces a strict 24-36hr on-site resolution turnaround in Karachi.',
+    slug: 'karachi-12-24-hour-service-guarantee-guide',
+    title: 'The Karachi 12–24 Hour Service Guarantee: Why Rapid Resolution Matters for Security',
+    excerpt: 'A broken security camera is a security breach waiting to happen. Discover how HUAN Surveillance enforces a strict 12-24hr on-site resolution turnaround in Karachi.',
     content: `In the commercial capital of Karachi, business downtime is expensive — and security downtime is dangerous. Whether it is a busy retail pharmacy on Tariq Road, a warehouse in Korangi, or a residence in DHA Phase 8, a malfunctioning camera feed creates an immediate blind spot.
 
 ### The Problem with Traditional CCTV Vendors
 Many contractors install CCTV equipment and disappear when service issues arise. Customers often wait 7 to 14 days for a technician to visit, only to be told the part needs to be sent for repairs.
 
-### HUAN Surveillance\'s 24–36 Hour SLA Commitment
+### HUAN Surveillance\'s 12–24 Hour SLA Commitment
 At HUAN Surveillance, our core operating principle is rapid turnaround. For all registered clients and installed systems within Karachi:
 - **Triage within 2 Hours:** Our technical support desk reviews the ticket, verifies network ping, and identifies whether the fault is software or hardware.
-- **On-Site Field Engineer within 24 to 36 Hours:** A fully equipped technical van arrives with standby replacement cameras, power supplies, connectors, and cable testing tools.
+- **On-Site Field Engineer within 12 to 24 Hours:** A fully equipped technical van arrives with standby replacement cameras, power supplies, connectors, and cable testing tools.
 - **Standby Replacement Unit Policy:** If a camera or NVR requires factory warranty RMA, we install a temporary standby loaner unit immediately so your facility is never unprotected.
 
 ### Nationwide Service Network
-While Karachi enjoys our fastest 24–36hr guarantee, HUAN delivers complete installation and project support across Lahore, Islamabad, Rawalpindi, Faisalabad, Multan, and Hub.`,
+While Karachi enjoys our fastest 12–24hr guarantee, HUAN delivers complete installation and project support across Lahore, Islamabad, Rawalpindi, Faisalabad, Multan, and Hub.`,
     category: 'Company Policy',
     author: 'HUAN Operations Management',
     date: 'August 10, 2026',
@@ -741,7 +741,7 @@ export const INITIAL_LEADS: QuoteLead[] = [
     budgetTier: 'enterprise',
     indoorOutdoorRequirement: '12 Indoor Production Domes + 16 Outdoor 80m IR Bullets',
     timeline: 'Within 2 Weeks',
-    additionalNotes: 'Need fiber connection between main gate, warehouse, and central server room. Need Karachi 24-36hr service commitment for tender sign-off.',
+    additionalNotes: 'Need fiber connection between main gate, warehouse, and central server room. Need Karachi 12-24hr service commitment for tender sign-off.',
     aiRecommendation: {
       summary: 'High-density industrial multi-building surveillance with armored 6-core single-mode fiber optic backbone and 32-channel AI NVR.',
       suggestedHardware: [
@@ -754,7 +754,7 @@ export const INITIAL_LEADS: QuoteLead[] = [
       infrastructurePlan: '4 SFP Fiber loop links originating from Central Admin Block to Gate 1, Spinning Unit 1, Weaving Unit 2, and Finished Goods Godown.',
       recommendedTier: 'Enterprise Industrial Tier',
       estimatedPriceRangePKR: 'PKR 850,000 – 1,150,000 (Subject to site survey & exact fiber meters)',
-      specialNotes: 'Includes full optical OTDR certification report and 24-36hr Karachi priority maintenance.'
+      specialNotes: 'Includes full optical OTDR certification report and 12-24hr Karachi priority maintenance.'
     },
     status: 'new'
   },
