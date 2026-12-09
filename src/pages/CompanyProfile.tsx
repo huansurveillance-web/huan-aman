@@ -218,7 +218,7 @@ export const CompanyProfile: React.FC = () => {
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-slate-400">Karachi SLA:</span>
-                <span className="font-bold text-amber-400">{companyStats.karachiResolutionHours || '24\u201336hr'} Resolution</span>
+                <span className="font-bold text-amber-400">{companyStats.karachiResolutionHours || '12\u201324hr'} Resolution</span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-slate-400">Notable Defense Client:</span>
