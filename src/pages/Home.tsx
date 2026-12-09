@@ -60,7 +60,7 @@ export const Home: React.FC<{ onOpenCalculator?: () => void }> = ({ onOpenCalcul
 
             <span className="inline-flex items-center gap-1.5 bg-amber-500/10 text-amber-400 text-xs font-semibold px-3.5 py-1.5 rounded-full border border-amber-500/30">
               <Clock className="w-3.5 h-3.5" />
-              Karachi 24–36hr Service Resolution SLA
+              Karachi 12–24hr Service Resolution SLA
             </span>
 
             <span className="inline-flex items-center gap-1.5 bg-slate-800/80 text-slate-300 text-xs font-medium px-3 py-1.5 rounded-full border border-slate-700">
@@ -211,7 +211,7 @@ export const Home: React.FC<{ onOpenCalculator?: () => void }> = ({ onOpenCalcul
         </div>
       </section>
 
-      {/* ================= NATIONWIDE & KARACHI 24–36HR SERVICE PROMISE SECTION ================= */}
+      {/* ================= NATIONWIDE & KARACHI 12–24HR SERVICE PROMISE SECTION ================= */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="bg-gradient-to-r from-[#0E3A5C] to-[#0A263D] text-white rounded-3xl p-8 sm:p-12 border border-slate-700 shadow-xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -223,11 +223,11 @@ export const Home: React.FC<{ onOpenCalculator?: () => void }> = ({ onOpenCalcul
               </div>
 
               <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
-                Zero Extended Downtime: 24–36 Hour Service Resolution in Karachi
+                Zero Extended Downtime: 12–24 Hour Service Resolution in Karachi
               </h2>
 
               <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
-                When a security camera or recording feed goes offline, your business becomes vulnerable. Unlike traditional contractors who take weeks to respond, HUAN Surveillance contractually guarantees on-site technical resolution and standby replacement equipment within <strong>24 to 36 hours</strong> for all installations across Karachi.
+                When a security camera or recording feed goes offline, your business becomes vulnerable. Unlike traditional contractors who take weeks to respond, HUAN Surveillance contractually guarantees on-site technical resolution and standby replacement equipment within <strong>12 to 24 hours</strong> for all installations across Karachi.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs text-slate-200">
@@ -255,7 +255,7 @@ export const Home: React.FC<{ onOpenCalculator?: () => void }> = ({ onOpenCalcul
                 <Clock className="w-8 h-8" />
               </div>
               <div>
-                <span className="text-3xl font-black text-white font-mono">24-36h</span>
+                <span className="text-3xl font-black text-white font-mono">12-24h</span>
                 <span className="text-xs uppercase tracking-widest block text-slate-300 font-semibold mt-1">
                   Guaranteed SLA
                 </span>
