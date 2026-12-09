@@ -1235,7 +1235,7 @@ export function generateQuotePDF(lead: QuoteLead, stats?: CompanyStats) {
   currentY += 6;
 
   const terms = [
-    'Karachi SLA Resolution Guarantee: 24 to 36 hours on-site physical response and fault resolution guaranteed.',
+    'Karachi SLA Resolution Guarantee: 12 to 24 hours on-site physical response and fault resolution guaranteed.',
     'Warranty Assurance: 2-Year Official Manufacturer Hardware Warranty with direct replacement coverage.',
     'Cabling Certification: 100% Pure Copper Solid Core / Optical Fiber certified to Fluke standards.',
     'Validity: This commercial proposal is valid for 30 calendar days from the date of issuance.',
