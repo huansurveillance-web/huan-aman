@@ -45,7 +45,7 @@ export const Contact: React.FC = () => {
       cameraCountOrScale: subject,
       budgetTier: 'standard',
       indoorOutdoorRequirement: 'Standard',
-      timeline: isEmergency ? 'URGENT 24-36hr SLA' : 'Standard',
+      timeline: isEmergency ? 'URGENT 12-24hr SLA' : 'Standard',
       additionalNotes: `Subject: ${subject}\nEmergency Request: ${isEmergency ? 'YES (Karachi SLA)' : 'NO'}\nMessage: ${message}`
     });
 
@@ -88,12 +88,12 @@ export const Contact: React.FC = () => {
                 <Clock className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="font-bold text-base text-white">Karachi 24–36hr SLA Desk</h3>
+                <h3 className="font-bold text-base text-white">Karachi 12–24hr SLA Desk</h3>
                 <p className="text-[11px] text-amber-300">Rapid Maintenance & Repair Hotline</p>
               </div>
             </div>
             <p className="text-xs text-slate-200 leading-relaxed">
-              If your existing cameras, NVR, or fiber connection have failed within Karachi, tick the "Emergency 24–36hr SLA" box on the form for expedited dispatch.
+              If your existing cameras, NVR, or fiber connection have failed within Karachi, tick the "Emergency 12–24hr SLA" box on the form for expedited dispatch.
             </p>
             <div className="text-xs font-mono font-bold text-amber-400">
               Direct Emergency Line: {companyStats.primaryPhone}
@@ -290,7 +290,7 @@ export const Contact: React.FC = () => {
                   className="accent-[#E65100] w-4 h-4 rounded mt-0.5 cursor-pointer"
                 />
                 <label htmlFor="emergencySLA" className="cursor-pointer text-xs text-slate-800 dark:text-slate-200">
-                  <strong className="text-amber-500 block">This is an urgent Karachi breakdown (24–36hr SLA required)</strong>
+                  <strong className="text-amber-500 block">This is an urgent Karachi breakdown (12–24hr SLA required)</strong>
                   <span>Prioritizes this ticket for immediate on-site technical van dispatch.</span>
                 </label>
               </div>
