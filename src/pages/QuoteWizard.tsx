@@ -41,7 +41,7 @@ export const QuoteWizard: React.FC = () => {
 
   // Step 2: Dynamic Follow-up Answers
   const [propertyType, setPropertyType] = useState<string>('Commercial Office / Retail Store');
-  const [city, setCity] = useState<string>('Karachi (24-36hr SLA)');
+  const [city, setCity] = useState<string>('Karachi (12-24hr SLA)');
   const [estimatedAreaOrPoints, setEstimatedAreaOrPoints] = useState<string>('3,000 to 5,000 sq ft');
   const [cameraCountOrScale, setCameraCountOrScale] = useState<string>('8 to 16 Cameras');
   const [indoorOutdoorRequirement, setIndoorOutdoorRequirement] = useState<string>('Balanced (50% Indoor, 50% Outdoor)');
@@ -94,7 +94,7 @@ export const QuoteWizard: React.FC = () => {
     {
       id: 'amc-maintenance',
       title: 'Annual Maintenance Contract (AMC)',
-      desc: 'Scheduled preventive health checks, lens cleaning, Karachi 24-36hr rapid breakdown repair.',
+      desc: 'Scheduled preventive health checks, lens cleaning, Karachi 12-24hr rapid breakdown repair.',
       icon: Wrench
     },
     {
@@ -315,7 +315,7 @@ export const QuoteWizard: React.FC = () => {
           <div className="pt-4 flex items-center justify-between border-t border-slate-800">
             <span className="text-xs text-slate-400 flex items-center gap-1.5">
               <Clock className="w-4 h-4 text-amber-400" />
-              Karachi guaranteed 24-36hr service resolution
+              Karachi guaranteed 12-24hr service resolution
             </span>
             <button
               onClick={handleStep1Next}
@@ -376,7 +376,7 @@ export const QuoteWizard: React.FC = () => {
                 onChange={(e) => setCity(e.target.value)}
                 className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-amber-500"
               >
-                <option>Karachi (Guaranteed 24–36hr SLA)</option>
+                <option>Karachi (Guaranteed 12–24hr SLA)</option>
                 <option>Lahore (Nationwide Deployment)</option>
                 <option>Islamabad / Rawalpindi</option>
                 <option>Faisalabad</option>
@@ -749,7 +749,7 @@ export const QuoteWizard: React.FC = () => {
             </div>
             <div className="flex items-center justify-between border-b border-slate-800 pb-2">
               <span className="text-slate-400">Karachi Resolution SLA:</span>
-              <span className="text-emerald-400 font-semibold">24–36 Hours Guaranteed</span>
+              <span className="text-emerald-400 font-semibold">12–24 Hours Guaranteed</span>
             </div>
             <div className="flex items-center justify-between">
               <span className="text-slate-400">Status:</span>
