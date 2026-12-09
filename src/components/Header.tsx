@@ -11,7 +11,6 @@ import {
   Sparkles,
   Calculator,
   ChevronRight,
-  FileText,
   Download
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
@@ -74,11 +73,11 @@ export const Header: React.FC<HeaderProps> = ({ onOpenCalculator }) => {
             </span>
             <span className="hidden md:inline-flex items-center gap-1 text-amber-400">
               <Clock className="w-3.5 h-3.5" />
-              <span>Karachi Guarantee: <strong>{companyStats.karachiResolutionHours || '24\u201336hr'}</strong> Resolution SLA</span>
+              <span>Karachi Guarantee: <strong>{companyStats.karachiResolutionHours || '12\u201324hr'}</strong> Resolution SLA</span>
             </span>
             <span className="hidden lg:inline-flex items-center gap-1 text-slate-400">
               <ShieldCheck className="w-3.5 h-3.5 text-blue-400" />
-              <span>FBR Registered NTN: {companyStats.ntnNumber.split(' ')[0]}</span>
+              <span>FBR Registered NTN: {companyStats.ntnNumber?.split(' ')[0] || 'N/A'}</span>
             </span>
           </div>
 
@@ -171,12 +170,13 @@ export const Header: React.FC<HeaderProps> = ({ onOpenCalculator }) => {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   autoFocus
-                  className="w-44 sm:w-60 bg-slate-900/90 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-500"
+                  className="w-40 sm:w-60 bg-slate-900/90 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-500"
                 />
                 <button
                   type="button"
                   onClick={() => setSearchOpen(false)}
-                  className="ml-1 p-1.5 text-slate-400 hover:text-white"
+                  className="ml-1 p-1.5 text-slate-400 hover:text-white cursor-pointer"
+                  aria-label="Close search"
                 >
                   <X className="w-4 h-4" />
                 </button>
