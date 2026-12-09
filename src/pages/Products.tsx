@@ -82,7 +82,7 @@ export const Products: React.FC = () => {
             Security Hardware & Commercial Packages
           </h1>
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            All equipment is commercial-grade, backed by official 2-year replacement warranties, and eligible for guaranteed 24–36hr on-site service in Karachi.
+            All equipment is commercial-grade, backed by official 2-year replacement warranties, and eligible for guaranteed 12–24hr on-site service in Karachi.
           </p>
         </div>
 
