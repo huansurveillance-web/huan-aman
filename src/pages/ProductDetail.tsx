@@ -93,7 +93,7 @@ export const ProductDetail: React.FC = () => {
             </div>
             <div className="p-3 bg-slate-50 dark:bg-[#081827] rounded-xl border border-slate-200 dark:border-slate-800 flex items-center gap-2.5 text-slate-700 dark:text-slate-300">
               <Clock className="w-4 h-4 text-amber-500 shrink-0" />
-              <span>Karachi 24–36hr SLA</span>
+              <span>Karachi 12–24hr SLA</span>
             </div>
           </div>
         </div>
