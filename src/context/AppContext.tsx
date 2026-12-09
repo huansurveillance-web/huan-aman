@@ -95,6 +95,8 @@ interface AppContextType {
   showToast: (msg: string) => void;
 }
 
+const ADMIN_SESSION_HINT_KEY = 'huan_admin_hint';
+
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -150,30 +152,60 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     localStorage.setItem('huan_cart', JSON.stringify(cart));
   }, [cart]);
 
-  // Load real data from Appwrite once on mount.
+  // ---------- Admin Auth (Appwrite session-based) ----------
+  const [isAdminLoggedIn, setIsAdminLoggedIn] = useState(false);
+  const [adminCheckingSession, setAdminCheckingSession] = useState(false);
+
+  // Load public data from Appwrite once on mount.
   useEffect(() => {
     productsApi.list().then((data) => { if (data.length) setProducts(data); }).catch(() => {});
     categoriesApi.list().then((data) => { if (data.length) setCategories(data); }).catch(() => {});
     reviewsApi.list().then((data) => { if (data.length) setReviews(data); }).catch(() => {});
     blogApi.list().then((data) => { if (data.length) setBlogPosts(data); }).catch(() => {});
-    leadsApi.list().then((data) => setQuoteLeads(data)).catch(() => {});
     companyStatsApi.get().then((data) => { if (data) setCompanyStats({ ...INITIAL_COMPANY_STATS, ...data }); }).catch(() => {});
   }, []);
 
-  // ---------- Admin Auth (Appwrite session-based) ----------
-  const [isAdminLoggedIn, setIsAdminLoggedIn] = useState(false);
-  const [adminCheckingSession, setAdminCheckingSession] = useState(true);
-
+  // Only check Appwrite account session if admin previously signed in or opened #/admin
   useEffect(() => {
+    const hasHint = (() => {
+      try {
+        return localStorage.getItem(ADMIN_SESSION_HINT_KEY) === '1';
+      } catch {
+        return false;
+      }
+    })();
+
+    if (!hasHint && currentPage !== 'admin') return;
+
+    setAdminCheckingSession(true);
     getCurrentAdmin()
-      .then((user) => setIsAdminLoggedIn(!!user))
+      .then((user) => {
+        const loggedIn = !!user;
+        setIsAdminLoggedIn(loggedIn);
+        try {
+          if (loggedIn) {
+            localStorage.setItem(ADMIN_SESSION_HINT_KEY, '1');
+          } else {
+            localStorage.removeItem(ADMIN_SESSION_HINT_KEY);
+          }
+        } catch {}
+      })
       .finally(() => setAdminCheckingSession(false));
-  }, []);
+  }, [currentPage]);
+
+  // Fetch private quote leads only when admin is authenticated
+  useEffect(() => {
+    if (!isAdminLoggedIn) return;
+    leadsApi.list().then((data) => setQuoteLeads(data)).catch(() => {});
+  }, [isAdminLoggedIn]);
 
   const loginAdmin = async (email: string, password: string): Promise<boolean> => {
     try {
       await adminLogin(email, password);
       setIsAdminLoggedIn(true);
+      try {
+        localStorage.setItem(ADMIN_SESSION_HINT_KEY, '1');
+      } catch {}
       showToast('Admin authenticated successfully.');
       return true;
     } catch {
@@ -184,6 +216,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const logoutAdmin = () => {
     adminLogout().finally(() => {
       setIsAdminLoggedIn(false);
+      try {
+        localStorage.removeItem(ADMIN_SESSION_HINT_KEY);
+      } catch {}
       showToast('Admin signed out.');
     });
   };
