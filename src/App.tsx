@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { AppProvider, useApp } from './context/AppContext';
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -16,10 +16,23 @@ import Contact from './pages/Contact';
 import { Blog, BlogPostView } from './pages/Blog';
 import Cart from './pages/Cart';
 import Admin from './pages/Admin';
+import NewYearOffer from './components/NewYearOffer';
 
 const MainAppContent: React.FC = () => {
-  const { currentPage, toastMessage } = useApp();
+  const { currentPage, pageParam, toastMessage, navigate, products } = useApp();
   const [isCalculatorOpen, setIsCalculatorOpen] = useState(false);
+
+  const currentProduct = currentPage === 'product-detail' ? products.find(p => p.id === pageParam) : undefined;
+  useEffect(() => {
+    const pages: Record<string, string> = {
+      home: 'CCTV Installation & Maintenance in Karachi',
+      services: 'CCTV, Access Control & Network Services',
+      products: 'CCTV, Access Control & Networking Products',
+      contact: 'Karachi Site Surveys & Quotes',
+      quote: pageParam === 'amc-maintenance' ? 'Request a CCTV Maintenance Site Survey' : 'Request a Security Systems Quote',
+    };
+    document.title = `${currentProduct?.name || pages[currentPage] || 'Security Systems & Networking'} | HUAN Surveillance`;
+  }, [currentPage, currentProduct, pageParam]);
 
   const renderPage = () => {
     switch (currentPage) {
@@ -32,7 +45,7 @@ const MainAppContent: React.FC = () => {
       case 'services':
         return <Services />;
       case 'quote':
-        return <QuoteWizard />;
+        return <QuoteWizard key={pageParam || 'general'} />;
       case 'reviews':
         return <Reviews />;
       case 'company-profile':
@@ -58,6 +71,7 @@ const MainAppContent: React.FC = () => {
     <div className="min-h-screen flex flex-col bg-[#05101A] text-slate-100 selection:bg-[#E65100] selection:text-white">
       {/* Top Header */}
       <Header onOpenCalculator={() => setIsCalculatorOpen(true)} />
+      {currentPage !== 'admin' && <NewYearOffer onSurvey={() => navigate('quote', 'amc-maintenance')} />}
 
       {/* Main Routed Page Content */}
       <main className="flex-1">
