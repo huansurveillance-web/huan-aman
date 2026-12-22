@@ -4,7 +4,6 @@ import {
   INITIAL_CATEGORIES,
   INITIAL_COMPANY_STATS,
   INITIAL_LEADS,
-  INITIAL_PRODUCTS,
   INITIAL_REVIEWS,
   INITIAL_SERVICES,
 } from '../data/initialData';
@@ -31,6 +30,7 @@ interface AppContextType {
 
   // Products
   products: Product[];
+  catalogStatus: 'loading' | 'ready' | 'unavailable';
   addProduct: (product: Omit<Product, 'id'>) => void;
   updateProduct: (id: string, product: Partial<Product>) => void;
   deleteProduct: (id: string) => void;
@@ -63,6 +63,7 @@ interface AppContextType {
 
   // Company Stats & Profile
   companyStats: CompanyStats;
+  companyStatsReady: boolean;
   updateCompanyStats: (stats: Partial<CompanyStats>) => void;
 
   // Leads & AI Quotes
@@ -131,10 +132,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, []);
 
   // ---------- Data (Appwrite-backed, seeded with sample data until first load resolves) ----------
-  const [products, setProducts] = useState<Product[]>(INITIAL_PRODUCTS);
+  const [products, setProducts] = useState<Product[]>([]);
+  const [catalogStatus, setCatalogStatus] = useState<'loading' | 'ready' | 'unavailable'>('loading');
   const [categories, setCategories] = useState<Category[]>(INITIAL_CATEGORIES);
   const [reviews, setReviews] = useState<Review[]>(INITIAL_REVIEWS);
   const [companyStats, setCompanyStats] = useState<CompanyStats>(INITIAL_COMPANY_STATS);
+  const [companyStatsReady, setCompanyStatsReady] = useState(false);
   const [quoteLeads, setQuoteLeads] = useState<QuoteLead[]>(INITIAL_LEADS);
   const [blogPosts, setBlogPosts] = useState<BlogPost[]>(INITIAL_BLOG_POSTS);
 
@@ -158,11 +161,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   // Load public data from Appwrite once on mount.
   useEffect(() => {
-    productsApi.list().then((data) => { if (data.length) setProducts(data); }).catch(() => {});
+    productsApi.list().then((data) => {
+      setProducts(data);
+      setCatalogStatus('ready');
+    }).catch(() => setCatalogStatus('unavailable'));
     categoriesApi.list().then((data) => { if (data.length) setCategories(data); }).catch(() => {});
     reviewsApi.list().then((data) => { if (data.length) setReviews(data); }).catch(() => {});
     blogApi.list().then((data) => { if (data.length) setBlogPosts(data); }).catch(() => {});
-    companyStatsApi.get().then((data) => { if (data) setCompanyStats({ ...INITIAL_COMPANY_STATS, ...data }); }).catch(() => {});
+    companyStatsApi.get().then((data) => {
+      if (!data) return;
+      setCompanyStats({ ...INITIAL_COMPANY_STATS, ...data });
+      setCompanyStatsReady(true);
+    }).catch(() => {});
   }, []);
 
   // Only check Appwrite account session if admin previously signed in or opened #/admin
@@ -458,7 +468,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         currentPage,
         pageParam,
         navigate,
-        products,
+        products, catalogStatus,
         addProduct,
         updateProduct,
         deleteProduct,
@@ -482,7 +492,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         approveReview,
         rejectReview,
         deleteReview,
-        companyStats,
+        companyStats, companyStatsReady,
         updateCompanyStats,
         leads: quoteLeads,
         quoteLeads,
