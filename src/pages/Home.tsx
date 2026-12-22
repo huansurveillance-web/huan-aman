@@ -26,7 +26,7 @@ import HuanLogo from '../components/HuanLogo';
 export const Home: React.FC<{ onOpenCalculator?: () => void }> = ({ onOpenCalculator }) => {
   const { 
     navigate, 
-    companyStats, 
+    companyStats, companyStatsReady,
     products, 
     approvedReviews, 
     averageRating, 
@@ -65,7 +65,7 @@ export const Home: React.FC<{ onOpenCalculator?: () => void }> = ({ onOpenCalcul
 
             <span className="inline-flex items-center gap-1.5 bg-slate-800/80 text-slate-300 text-xs font-medium px-3 py-1.5 rounded-full border border-slate-700">
               <Shield className="w-3.5 h-3.5 text-blue-400" />
-              NTN: {companyStats.ntnNumber.split(' ')[0]}
+              CCTV, access control & networking
             </span>
           </div>
 
@@ -74,12 +74,14 @@ export const Home: React.FC<{ onOpenCalculator?: () => void }> = ({ onOpenCalcul
             
             <div className="lg:col-span-7 space-y-6">
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.15]">
-                Next-Generation <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-amber-400">CCTV & Security</span> Infrastructure for Pakistan.
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-amber-400">CCTV Installation & Maintenance</span> in Karachi
               </h1>
 
               <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl font-normal">
-                Turnkey commercial & industrial IP surveillance, long-range single-mode optical fiber backbones, multi-screen command centers, and rapid maintenance with guaranteed resolution.
+                CCTV installation and upkeep, access control, fiber optics and structured networking for factories, warehouses and commercial sites.
               </p>
+
+              <a href="/cctv-maintenance-karachi/" className="inline-block font-semibold text-amber-300 underline underline-offset-4">Explore annual CCTV maintenance in Karachi</a>
 
               {/* Action Buttons */}
               <div className="pt-2 flex flex-wrap items-center gap-4">
@@ -124,7 +126,7 @@ export const Home: React.FC<{ onOpenCalculator?: () => void }> = ({ onOpenCalcul
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>{companyStats.standardWarranty || '2-Year Hardware Warranty'}</span>
+                  <span>Up to 3-Year Hardware Warranty</span>
                 </div>
               </div>
             </div>
@@ -148,7 +150,7 @@ export const Home: React.FC<{ onOpenCalculator?: () => void }> = ({ onOpenCalcul
                     </span>
                   </div>
                   <span className="font-mono text-[10px] text-slate-400">
-                    SLA: {companyStats.uptimeSLA}
+                    {companyStatsReady ? `SLA: ${companyStats.uptimeSLA}` : 'Service scope by quotation'}
                   </span>
                 </div>
 
@@ -157,7 +159,7 @@ export const Home: React.FC<{ onOpenCalculator?: () => void }> = ({ onOpenCalcul
                   <div className="bg-[#061523] p-3.5 rounded-xl border border-slate-800">
                     <span className="text-[11px] text-slate-400 block">Operating History</span>
                     <div className="text-2xl font-black text-white font-mono mt-0.5">
-                      {companyStats.yearsInBusiness} <span className="text-sm font-semibold text-amber-400">Years</span>
+                      {companyStatsReady ? companyStats.yearsInBusiness : '—'} <span className="text-sm font-semibold text-amber-400">Years</span>
                     </div>
                     <span className="text-[10px] text-slate-500">Established Track Record</span>
                   </div>
@@ -165,7 +167,7 @@ export const Home: React.FC<{ onOpenCalculator?: () => void }> = ({ onOpenCalcul
                   <div className="bg-[#061523] p-3.5 rounded-xl border border-slate-800">
                     <span className="text-[11px] text-slate-400">Sites Completed</span>
                     <div className="text-2xl font-black text-white font-mono mt-0.5">
-                      {companyStats.sitesCompleted}<span className="text-amber-400">+</span>
+                      {companyStatsReady ? `${companyStats.sitesCompleted}+` : '—'}
                     </div>
                     <span className="text-[10px] text-slate-500">Turnkey Deployments</span>
                   </div>
@@ -173,7 +175,7 @@ export const Home: React.FC<{ onOpenCalculator?: () => void }> = ({ onOpenCalcul
                   <div className="bg-[#061523] p-3.5 rounded-xl border border-slate-800">
                     <span className="text-[11px] text-slate-400">Sectors Covered</span>
                     <div className="text-2xl font-black text-white font-mono mt-0.5">
-                      {companyStats.sectorsServed}<span className="text-emerald-400">+</span>
+                      {companyStatsReady ? `${companyStats.sectorsServed}+` : '—'}
                     </div>
                     <span className="text-[10px] text-slate-500">Industrial & Commercial</span>
                   </div>
@@ -181,7 +183,7 @@ export const Home: React.FC<{ onOpenCalculator?: () => void }> = ({ onOpenCalcul
                   <div className="bg-[#061523] p-3.5 rounded-xl border border-slate-800">
                     <span className="text-[11px] text-slate-400">Karachi Response</span>
                     <div className="text-xl font-black text-amber-400 font-mono mt-0.5">
-                      {companyStats.karachiResolutionHours} <span className="text-xs text-slate-300">hrs</span>
+                      {companyStatsReady ? `${companyStats.karachiResolutionHours} hrs` : 'By quote'}
                     </div>
                     <span className="text-[10px] text-slate-500">Service Guarantee SLA</span>
                   </div>
@@ -245,7 +247,7 @@ export const Home: React.FC<{ onOpenCalculator?: () => void }> = ({ onOpenCalcul
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Full FBR Tax Invoicing & NTN Compliance</span>
+                  <span>Project documentation available on request</span>
                 </div>
               </div>
             </div>
@@ -377,7 +379,7 @@ export const Home: React.FC<{ onOpenCalculator?: () => void }> = ({ onOpenCalcul
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-amber-500" />
-                  <span>{companyStats.standardWarranty || '2-Year full replacement warranty'}</span>
+                  <span>Up to 3-Year Hardware Warranty</span>
                 </li>
               </ul>
             </div>
