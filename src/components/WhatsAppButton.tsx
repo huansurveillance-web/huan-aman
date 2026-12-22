@@ -133,7 +133,7 @@ export const WhatsAppButton: React.FC = () => {
               <div className="pt-1 text-[10px] text-slate-400 flex items-center justify-between border-t border-slate-800">
                 <span className="flex items-center gap-1">
                   <ShieldCheck className="w-3 h-3 text-blue-400" />
-                  FBR Verified
+                  HUAN Sales Desk
                 </span>
                 <span className="flex items-center gap-1 text-amber-400">
                   <Clock className="w-3 h-3" />
