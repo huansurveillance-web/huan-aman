@@ -73,7 +73,20 @@ function encodeProduct(data: Partial<Product>) {
 
 function decodeProduct(doc: any): Product {
   const mapped = fromDoc<Product>(doc);
-  return { ...mapped, specs: mapped.specs ? JSON.parse(mapped.specs as any) : {} };
+  let specs: Product['specs'] = {};
+  try {
+    const value = typeof mapped.specs === 'string' ? JSON.parse(mapped.specs) : mapped.specs;
+    if (value && typeof value === 'object' && !Array.isArray(value)) specs = value;
+  } catch {
+    // One malformed spec should not take down the entire product catalog.
+  }
+  const isDahuaSwitch = /^(?:DH-)?PFS3009-8ET-96$/i.test(mapped.modelNumber?.trim() || '');
+  const result = { ...mapped, specs };
+  if (isDahuaSwitch) {
+    result.brand = 'Dahua';
+    if (/\bhikvision\b/i.test(result.badge || '')) result.badge = undefined;
+  }
+  return result;
 }
 
 export const productsApi = {

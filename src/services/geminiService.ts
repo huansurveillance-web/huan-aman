@@ -60,7 +60,7 @@ function generateHeuristicQuote(data: QuoteInputData): GeneratedAIQuote {
   const isKarachi = data.city.toLowerCase().includes('karachi');
   const slaText = isKarachi
     ? 'Backed by HUAN\u2019s 24\u201336 Hour Guaranteed Service Resolution SLA in Karachi.'
-    : 'Backed by HUAN\u2019s Nationwide Technical Support & 2-Year Hardware Warranty.';
+    : 'Backed by HUAN\u2019s Nationwide Technical Support & hardware warranty as confirmed in your final quotation.';
 
   if (data.serviceCategory === 'fiber-optic') {
     return {

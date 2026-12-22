@@ -29,22 +29,22 @@ import { generateAIQuoteRecommendation, GeneratedAIQuote } from '../services/gem
 import { generateQuotePDF } from '../services/pdfService';
 
 export const QuoteWizard: React.FC = () => {
-  const { submitQuoteLead, companyStats, navigate } = useApp();
+  const { submitQuoteLead, companyStats, navigate, pageParam } = useApp();
 
   // Wizard Steps: 1 = Service Select, 2 = Dynamic Questions, 3 = AI System Generation, 4 = Review & Submit / Success
   const [step, setStep] = useState<number>(1);
   const [isGenerating, setIsGenerating] = useState<boolean>(false);
 
   // Step 1: Service Selection
-  const [selectedService, setSelectedService] = useState<ServiceCategory>('cctv');
+  const [selectedService, setSelectedService] = useState<ServiceCategory>(pageParam === 'amc-maintenance' ? 'amc-maintenance' : 'cctv');
   const [customServiceText, setCustomServiceText] = useState<string>('');
 
   // Step 2: Dynamic Follow-up Answers
-  const [propertyType, setPropertyType] = useState<string>('Commercial Office / Retail Store');
-  const [city, setCity] = useState<string>('Karachi (12-24hr SLA)');
-  const [estimatedAreaOrPoints, setEstimatedAreaOrPoints] = useState<string>('3,000 to 5,000 sq ft');
-  const [cameraCountOrScale, setCameraCountOrScale] = useState<string>('8 to 16 Cameras');
-  const [indoorOutdoorRequirement, setIndoorOutdoorRequirement] = useState<string>('Balanced (50% Indoor, 50% Outdoor)');
+  const [propertyType, setPropertyType] = useState<string>('');
+  const [city, setCity] = useState<string>('Karachi (Guaranteed 12–24hr SLA)');
+  const [estimatedAreaOrPoints, setEstimatedAreaOrPoints] = useState<string>('');
+  const [cameraCountOrScale, setCameraCountOrScale] = useState<string>('');
+  const [indoorOutdoorRequirement, setIndoorOutdoorRequirement] = useState<string>('');
   const [budgetTier, setBudgetTier] = useState<'economy' | 'standard' | 'enterprise'>('standard');
   const [timeline, setTimeline] = useState<string>('Within 1 to 2 Weeks');
   const [additionalNotes, setAdditionalNotes] = useState<string>('');
@@ -268,7 +268,7 @@ export const QuoteWizard: React.FC = () => {
               return (
                 <div
                   key={opt.id}
-                  onClick={() => setSelectedService(opt.id)}
+                  onClick={() => { setSelectedService(opt.id); setCameraCountOrScale(''); }}
                   className={`p-5 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between ${
                     isSelected
                       ? 'bg-[#0E3A5C] border-amber-400 text-white shadow-lg'
@@ -347,14 +347,16 @@ export const QuoteWizard: React.FC = () => {
             
             {/* Property Type */}
             <div>
-              <label className="block font-bold text-slate-200 mb-2">
+              <label htmlFor="quote-facility" className="block font-bold text-slate-200 mb-2">
                 Property / Facility Type
               </label>
               <select
+                id="quote-facility"
                 value={propertyType}
                 onChange={(e) => setPropertyType(e.target.value)}
                 className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-amber-500"
               >
+                <option value="" disabled>Select facility type</option>
                 <option>Residential Villa / Home</option>
                 <option>Retail Shop / Showroom / Pharmacy</option>
                 <option>Commercial Corporate Office</option>
@@ -368,10 +370,11 @@ export const QuoteWizard: React.FC = () => {
 
             {/* City / Service Area */}
             <div>
-              <label className="block font-bold text-slate-200 mb-2">
+              <label htmlFor="quote-city" className="block font-bold text-slate-200 mb-2">
                 City / Location in Pakistan
               </label>
               <select
+                id="quote-city"
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
                 className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-amber-500"
@@ -388,7 +391,7 @@ export const QuoteWizard: React.FC = () => {
 
             {/* Scale / Camera Count */}
             <div>
-              <label className="block font-bold text-slate-200 mb-2">
+              <label htmlFor="quote-system-size" className="block font-bold text-slate-200 mb-2">
                 {selectedService === 'fiber-optic' 
                   ? 'Estimated Fiber Cable Run Distance' 
                   : selectedService === 'command-center' 
@@ -396,10 +399,12 @@ export const QuoteWizard: React.FC = () => {
                   : 'Approximate Camera / Point Count'}
               </label>
               <select
+                id="quote-system-size"
                 value={cameraCountOrScale}
                 onChange={(e) => setCameraCountOrScale(e.target.value)}
                 className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-amber-500"
               >
+                <option value="" disabled>Select system size</option>
                 {selectedService === 'fiber-optic' ? (
                   <>
                     <option>500m to 1km (Single Factory Shed to Gate)</option>
@@ -428,14 +433,16 @@ export const QuoteWizard: React.FC = () => {
 
             {/* Estimated Area / Footprint */}
             <div>
-              <label className="block font-bold text-slate-200 mb-2">
+              <label htmlFor="quote-site-size" className="block font-bold text-slate-200 mb-2">
                 Estimated Area Size / Perimeter Length
               </label>
               <select
+                id="quote-site-size"
                 value={estimatedAreaOrPoints}
                 onChange={(e) => setEstimatedAreaOrPoints(e.target.value)}
                 className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-amber-500"
               >
+                <option value="" disabled>Select site size</option>
                 <option>Up to 2,000 sq ft (Compact)</option>
                 <option>3,000 to 8,000 sq ft (Medium Floor)</option>
                 <option>10,000 to 30,000 sq ft (Warehouse / Multi-Story)</option>
@@ -446,14 +453,16 @@ export const QuoteWizard: React.FC = () => {
 
             {/* Indoor / Outdoor Split */}
             <div>
-              <label className="block font-bold text-slate-200 mb-2">
+              <label htmlFor="quote-environment" className="block font-bold text-slate-200 mb-2">
                 Environment Coverage
               </label>
               <select
+                id="quote-environment"
                 value={indoorOutdoorRequirement}
                 onChange={(e) => setIndoorOutdoorRequirement(e.target.value)}
                 className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-amber-500"
               >
+                <option value="" disabled>Select environment</option>
                 <option>100% Indoor (Ceiling Domes)</option>
                 <option>Balanced (50% Indoor Domes, 50% Outdoor Weatherproof Bullets)</option>
                 <option>Mainly Outdoor Perimeter (Long-Range IR & PTZ)</option>
@@ -516,6 +525,8 @@ export const QuoteWizard: React.FC = () => {
 
             <button
               onClick={handleStep2Next}
+              disabled={!propertyType || !cameraCountOrScale || !estimatedAreaOrPoints || !indoorOutdoorRequirement}
+              title="Select facility, system size, site size and environment"
               className="inline-flex items-center gap-2 bg-[#E65100] hover:bg-[#D97706] text-white text-xs font-bold uppercase tracking-wider px-6 py-3.5 rounded-xl shadow transition-colors cursor-pointer"
             >
               <Sparkles className="w-4 h-4 text-amber-200" />

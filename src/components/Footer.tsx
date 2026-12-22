@@ -66,9 +66,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCalculator }) => {
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <div>
-                <h4 className="font-bold text-white text-base">FBR Registered Business</h4>
+                <h4 className="font-bold text-white text-base">Corporate Project Documentation</h4>
                 <p className="text-xs text-slate-400 mt-1">
-                  NTN: <strong className="text-slate-200">{companyStats.ntnNumber.split(' ')[0]}</strong>. Fully compliant tax invoicing for corporate procurement & audits.
+                  Request the supporting documents needed for your procurement review.
                 </p>
               </div>
             </div>
@@ -112,10 +112,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCalculator }) => {
             <div className="p-3 bg-slate-900/80 rounded-lg border border-slate-800 text-[11px] text-slate-300 max-w-sm space-y-1">
               <div className="flex items-center gap-1.5 text-emerald-400 font-medium">
                 <CheckCircle className="w-3.5 h-3.5" />
-                <span>Verified Taxpayer & Registered Vendor</span>
+                <span>Corporate enquiries</span>
               </div>
               <p className="text-slate-400 font-mono">
-                NTN: {companyStats.ntnNumber} | STRN: {companyStats.salesTaxNumber}
+                Service scope and commercial terms confirmed in writing.
               </p>
             </div>
           </div>
@@ -254,13 +254,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCalculator }) => {
       <div className="bg-[#030B12] border-t border-slate-800/80 py-4 px-4 sm:px-6 text-xs text-slate-400">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
           <div>
-            © {new Date().getFullYear()} HUAN Surveillance. All rights reserved. Registered Security Systems Integrator.
+            © {new Date().getFullYear()} HUAN Surveillance. All rights reserved.
           </div>
           <div className="flex items-center gap-4 text-[11px]">
             <span>Karachi 12–24hr SLA Contract Guaranteed</span>
             <span>•</span>
             <button onClick={() => navigate('company-profile')} className="hover:text-slate-200 underline">
-              FBR NTN Verified
+              Company profile
             </button>
             <span>•</span>
             <button onClick={() => navigate('admin')} className="hover:text-slate-200">

@@ -77,7 +77,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenCalculator }) => {
             </span>
             <span className="hidden lg:inline-flex items-center gap-1 text-slate-400">
               <ShieldCheck className="w-3.5 h-3.5 text-blue-400" />
-              <span>FBR Registered NTN: {companyStats.ntnNumber?.split(' ')[0] || 'N/A'}</span>
+              <span>Corporate project enquiries</span>
             </span>
           </div>
 

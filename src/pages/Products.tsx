@@ -22,7 +22,7 @@ export const Products: React.FC = () => {
     navigate, 
     searchQuery, 
     setSearchQuery,
-    companyStats
+    catalogStatus
   } = useApp();
 
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -82,7 +82,7 @@ export const Products: React.FC = () => {
             Security Hardware & Commercial Packages
           </h1>
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            All equipment is commercial-grade, backed by official 2-year replacement warranties, and eligible for guaranteed 12–24hr on-site service in Karachi.
+            Commercial equipment with up to three years of hardware warranty on eligible products. Product-specific terms are confirmed in your quotation.
           </p>
         </div>
 
@@ -165,9 +165,9 @@ export const Products: React.FC = () => {
       {sortedProducts.length === 0 ? (
         <div className="p-12 text-center bg-slate-50 dark:bg-[#081827] rounded-3xl border border-slate-200 dark:border-slate-800 space-y-3">
           <Search className="w-10 h-10 text-slate-400 mx-auto" />
-          <h3 className="text-base font-bold text-slate-800 dark:text-white">No matching products found</h3>
+          <h3 className="text-base font-bold text-slate-800 dark:text-white">{catalogStatus === 'loading' ? 'Loading catalog…' : catalogStatus === 'unavailable' ? 'Catalog temporarily unavailable' : 'No matching products found'}</h3>
           <p className="text-xs text-slate-500 max-w-sm mx-auto">
-            Try adjusting your search keywords or switch to "All Equipment" to browse our complete catalog.
+            {catalogStatus === 'unavailable' ? 'Contact HUAN for product availability and quotations.' : catalogStatus === 'ready' ? 'Try a different search or browse all equipment.' : 'Please wait for current product information.'}
           </p>
           <button
             onClick={() => {
@@ -217,7 +217,7 @@ export const Products: React.FC = () => {
                       <span className="ml-1 text-slate-500 text-[11px]">({product.reviewCount})</span>
                     </div>
                     <span className="text-[11px] font-mono text-emerald-500 font-semibold uppercase">
-                      In Stock
+                      {product.isPriceOnQuote ? 'Request availability' : 'Confirm availability'}
                     </span>
                   </div>
 
@@ -281,7 +281,7 @@ export const Products: React.FC = () => {
         <div className="flex items-center gap-3">
           <ShieldCheck className="w-6 h-6 text-amber-400 shrink-0" />
           <span>
-            Every purchase includes <strong>{companyStats.standardWarranty || '2-Year Hardware Replacement Warranty'}</strong> and optional turnkey installation anywhere in Pakistan.
+            Eligible products include <strong>up to 3-year hardware warranty</strong>. Ask us about product-specific terms and installation options.
           </span>
         </div>
 
