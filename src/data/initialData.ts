@@ -7,9 +7,9 @@ export const INITIAL_COMPANY_STATS: CompanyStats = {
   karachiResolutionHours: "12–24",
   uptimeSLA: "99.8%",
   activeClients: 120,
-  ntnNumber: "8392014-7 (Registered FBR Entity)",
-  fbrStatus: "Active Taxpayer (Verified Active)",
-  salesTaxNumber: "STRN-3277876123456",
+  ntnNumber: "",
+  fbrStatus: "",
+  salesTaxNumber: "",
   companyAddress: "Corporate Head Office & Service Desks, Karachi, Pakistan",
   primaryPhone: "+92 344 3733996",
   secondaryPhone: "+92 344 3733996",
@@ -20,7 +20,7 @@ export const INITIAL_COMPANY_STATS: CompanyStats = {
   slogan: "Protecting What Matters Most",
   coverageArea: "Karachi & All Over Pakistan",
   notableClient: "CMES (Pakistan Navy)",
-  standardWarranty: "2-Year Hardware Warranty"
+  standardWarranty: "Up to 3-Year Hardware Warranty"
 };
 
 export const INITIAL_CATEGORIES: Category[] = [
