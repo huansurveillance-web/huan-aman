@@ -13,7 +13,7 @@ export const WhatsAppButton: React.FC = () => {
   const quickQuestions = [
     "I need a quote for CCTV installation",
     "Inquiring about Fiber Optic cabling",
-    "Karachi 12-24hr service repair request",
+    "Karachi service repair enquiry",
     "Command center & video wall design inquiry"
   ];
 
@@ -42,7 +42,7 @@ export const WhatsAppButton: React.FC = () => {
                 <h4 className="font-bold text-sm leading-tight">HUAN Support Desk</h4>
                 <p className="text-[11px] text-emerald-300 flex items-center gap-1 mt-0.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                  Online | Karachi 12–24hr SLA
+                  Karachi service enquiries
                 </p>
               </div>
             </div>
@@ -137,7 +137,7 @@ export const WhatsAppButton: React.FC = () => {
                 </span>
                 <span className="flex items-center gap-1 text-amber-400">
                   <Clock className="w-3 h-3" />
-                  Karachi: 12-24hr Response
+                  Karachi support terms by quotation
                 </span>
               </div>
             </div>

@@ -2,6 +2,16 @@ import React from 'react';
 import { BookOpen, Clock, User, ArrowRight, Tag } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import AdSenseUnit from '../components/AdSenseUnit';
+import { INITIAL_BLOG_POSTS } from '../data/initialData';
+import type { BlogPost } from '../types';
+
+// Keep the known public SLA article corrected after the database loads, without editing its record.
+const slaArticle = INITIAL_BLOG_POSTS.find((post) => post.id === 'blog-2');
+const publicBlogCopy = (post: BlogPost): BlogPost => (
+  slaArticle && (post.id === slaArticle.id || post.slug === slaArticle.slug)
+    ? { ...post, title: slaArticle.title, excerpt: slaArticle.excerpt, content: slaArticle.content }
+    : post
+);
 
 export const Blog: React.FC = () => {
   const { blogPosts, navigate } = useApp();
@@ -26,7 +36,7 @@ export const Blog: React.FC = () => {
 
       {/* Featured Articles Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {(blogPosts || []).map((post) => (
+        {(blogPosts || []).map(publicBlogCopy).map((post) => (
           <article
             key={post.id}
             onClick={() => navigate('blog-post', post.id)}
@@ -83,7 +93,8 @@ export const Blog: React.FC = () => {
 export const BlogPostView: React.FC = () => {
   const { blogPosts, pageParam, navigate } = useApp();
 
-  const post = (blogPosts || []).find(p => p.id === pageParam || p.slug === pageParam) || (blogPosts && blogPosts[0]);
+  const post = (blogPosts || []).map(publicBlogCopy).find(p => p.id === pageParam || p.slug === pageParam)
+    || (blogPosts?.[0] && publicBlogCopy(blogPosts[0]));
 
   if (!post) {
     return (

@@ -53,7 +53,7 @@ export const Services: React.FC = () => {
             Specialized Surveillance & Security Infrastructure
           </h1>
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            From single-mode optical fiber trunk lines spanning multiple kilometers to centralized 24/7 video wall command centers, HUAN Surveillance delivers end-to-end engineering, Fluke-certified testing, and guaranteed Karachi 24–36hr response SLA.
+            From single-mode optical fiber trunk lines spanning multiple kilometers to centralized 24/7 video wall command centers, HUAN Surveillance delivers end-to-end engineering, Fluke-certified testing, and support terms agreed by written quotation.
           </p>
 
           <div className="pt-2 flex flex-wrap items-center gap-3">
@@ -150,7 +150,7 @@ export const Services: React.FC = () => {
                   <div className="text-center space-y-1">
                     <span className="text-xs font-mono text-slate-500">Need this service?</span>
                     <h4 className="text-sm font-bold text-slate-900 dark:text-white">
-                      Request Technical Survey
+                      Discuss Project Requirements
                     </h4>
                   </div>
 

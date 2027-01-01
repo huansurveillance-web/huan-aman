@@ -45,7 +45,11 @@ export async function generateAIQuoteRecommendation(data: QuoteInputData): Promi
     if (execution.responseStatusCode >= 200 && execution.responseStatusCode < 300) {
       const result = JSON.parse(execution.responseBody);
       if (result?.success && result?.data) {
-        return result.data;
+        // A separately deployed, older quote function can still return blanket promises.
+        // Use the local recommendation if any generated field repeats these claims.
+        const output = JSON.stringify(result.data);
+        const claimsUnapprovedTerms = /\bguarantee(?:s|d)?\b|\bloaner\b|\bstandby\s+(?:replacement|spares?|(?:spare\s+)?equipment)\b|\b(?:free\s+(?:on[- ]site\s+|site\s+)?survey|99\.8%\s*(?:system\s+)?uptime)\b|\b(?:sla\b.{0,30}\d+|\d+(?:\s*[–-]\s*\d+)?\s*(?:hr|hours?)\b.{0,30}\b(?:sla|response|resolution|dispatch))\b/i;
+        if (!claimsUnapprovedTerms.test(output)) return result.data;
       }
     }
   } catch (err) {
@@ -59,7 +63,7 @@ export async function generateAIQuoteRecommendation(data: QuoteInputData): Promi
 function generateHeuristicQuote(data: QuoteInputData): GeneratedAIQuote {
   const isKarachi = data.city.toLowerCase().includes('karachi');
   const slaText = isKarachi
-    ? 'Backed by HUAN\u2019s 24\u201336 Hour Guaranteed Service Resolution SLA in Karachi.'
+    ? 'Karachi response targets and coverage are agreed in your written quotation.'
     : 'Backed by HUAN\u2019s Nationwide Technical Support & hardware warranty as confirmed in your final quotation.';
 
   if (data.serviceCategory === 'fiber-optic') {
@@ -125,18 +129,18 @@ function generateHeuristicQuote(data: QuoteInputData): GeneratedAIQuote {
 
   if (data.serviceCategory === 'amc-maintenance') {
     return {
-      summary: `Comprehensive Preventive & Corrective Annual Maintenance Contract (AMC) for ${data.propertyType}. Ensures 99.8% system uptime with regular health audits and standby spare equipment.`,
+      summary: `Comprehensive Preventive & Corrective Annual Maintenance Contract (AMC) for ${data.propertyType}. Can include scheduled health checks and support within the agreed scope.`,
       suggestedHardware: [
         'Monthly On-Site Camera Lens Cleaning, Alignment, and Waterproofing Inspection',
         'Surveillance Hard Drive SMART Sector & Recording Retention Audits',
         'PoE Switch & Power Supply Voltage Stability Testing',
-        'Standby Camera & NVR Loaner Unit Policy during repairs',
+        'Replacement options and parts quoted separately where applicable',
         'Priority Technical Helpdesk Support with Dedicated Account Engineer',
       ],
-      infrastructurePlan: 'Scheduled quarterly preventive site visits + unlimited emergency breakdown dispatches.',
+      infrastructurePlan: 'Scheduled preventive visits and breakdown support as agreed in the final quotation.',
       recommendedTier: 'HUAN Gold AMC Contract',
       estimatedPriceRangePKR: 'PKR 45,000 \u2013 120,000 / Year (Based on camera count & site complexity)',
-      specialNotes: `Guarantees ${data.city} on-site response within ${isKarachi ? '24\u201336 Hours' : '48 Hours'}. Standby loaner hardware prevents security gaps.`,
+      specialNotes: 'Response targets, visit coverage and any replacement arrangements are confirmed in the written quotation.',
       recommendedStorageTB: 0,
       cablingType: 'Maintenance & Cable Rectification Included',
     };

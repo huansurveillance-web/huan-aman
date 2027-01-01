@@ -558,7 +558,7 @@ export function createCompanyProfileDocument(stats?: CompanyStats): jsPDF {
     {
       num: 2,
       title: 'Site Survey',
-      desc: 'Conducting microscopic on-site layout inspections, signal testing, wireless line-of-sight analysis, and critical technical evaluations.'
+      desc: 'After project confirmation, an on-site inspection can define layout, signal testing and other technical requirements.'
     },
     {
       num: 3,
@@ -816,7 +816,7 @@ export function createCompanyProfileDocument(stats?: CompanyStats): jsPDF {
   doc.setFontSize(9.5);
   doc.setTextColor(slateMuted[0], slateMuted[1], slateMuted[2]);
   doc.text(
-    'Contact our engineering and consultation desk today to schedule a comprehensive structural risk assessment or a detailed technical site survey.',
+    'Contact our engineering team to discuss your project. Site surveys are arranged after project confirmation.',
     20, 
     y,
     { maxWidth: pageWidth - 40 }
@@ -1221,7 +1221,7 @@ export function generateQuotePDF(lead: QuoteLead, stats?: CompanyStats) {
 
   doc.setFontSize(7.5);
   doc.setTextColor(255, 190, 140);
-  doc.text('Karachi Site Survey: FREE OF CHARGE | Formal GST Invoice Issued Upon Order', pageWidth - rightMargin - 8, currentY + 15, { align: 'right' });
+  doc.text('Site survey after project confirmation', pageWidth - rightMargin - 8, currentY + 15, { align: 'right' });
   currentY += 26;
 
   // ==========================================
@@ -1231,11 +1231,11 @@ export function generateQuotePDF(lead: QuoteLead, stats?: CompanyStats) {
   doc.setTextColor(navy[0], navy[1], navy[2]);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(12);
-  doc.text('5. COMMERCIAL TERMS & SLA GUARANTEES', leftMargin, currentY);
+  doc.text('5. COMMERCIAL TERMS & SERVICE SCOPE', leftMargin, currentY);
   currentY += 6;
 
   const terms = [
-    'Karachi SLA Resolution Guarantee: 12 to 24 hours on-site physical response and fault resolution guaranteed.',
+    'Service response, visit coverage and replacement arrangements, if any, are agreed in the final quotation.',
     'Warranty Assurance: Product-specific hardware warranty terms as confirmed in the final quotation.',
     'Cabling Certification: 100% Pure Copper Solid Core / Optical Fiber certified to Fluke standards.',
     'Validity: This commercial proposal is valid for 30 calendar days from the date of issuance.',

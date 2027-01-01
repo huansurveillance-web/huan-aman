@@ -41,7 +41,7 @@ export const QuoteWizard: React.FC = () => {
 
   // Step 2: Dynamic Follow-up Answers
   const [propertyType, setPropertyType] = useState<string>('');
-  const [city, setCity] = useState<string>('Karachi (Guaranteed 12–24hr SLA)');
+  const [city, setCity] = useState<string>('Karachi');
   const [estimatedAreaOrPoints, setEstimatedAreaOrPoints] = useState<string>('');
   const [cameraCountOrScale, setCameraCountOrScale] = useState<string>('');
   const [indoorOutdoorRequirement, setIndoorOutdoorRequirement] = useState<string>('');
@@ -94,7 +94,7 @@ export const QuoteWizard: React.FC = () => {
     {
       id: 'amc-maintenance',
       title: 'Annual Maintenance Contract (AMC)',
-      desc: 'Scheduled preventive health checks, lens cleaning, Karachi 12-24hr rapid breakdown repair.',
+      desc: 'Scheduled preventive checks and breakdown support as quoted.',
       icon: Wrench
     },
     {
@@ -315,7 +315,7 @@ export const QuoteWizard: React.FC = () => {
           <div className="pt-4 flex items-center justify-between border-t border-slate-800">
             <span className="text-xs text-slate-400 flex items-center gap-1.5">
               <Clock className="w-4 h-4 text-amber-400" />
-              Karachi guaranteed 12-24hr service resolution
+              Karachi support terms by quotation
             </span>
             <button
               onClick={handleStep1Next}
@@ -379,7 +379,7 @@ export const QuoteWizard: React.FC = () => {
                 onChange={(e) => setCity(e.target.value)}
                 className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-amber-500"
               >
-                <option>Karachi (Guaranteed 12–24hr SLA)</option>
+                <option>Karachi</option>
                 <option>Lahore (Nationwide Deployment)</option>
                 <option>Islamabad / Rawalpindi</option>
                 <option>Faisalabad</option>
@@ -507,7 +507,7 @@ export const QuoteWizard: React.FC = () => {
             </label>
             <textarea
               rows={2}
-              placeholder="E.g., Need cash register zoom on 2 tills, cash desk audio recording, existing Cat6 cabling in place, or standby loaner unit requirement."
+              placeholder="E.g., existing camera and network equipment, recurring issues, or site access requirements."
               value={additionalNotes}
               onChange={(e) => setAdditionalNotes(e.target.value)}
               className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
@@ -619,7 +619,7 @@ export const QuoteWizard: React.FC = () => {
                 <div className="p-4 bg-slate-900/60 rounded-xl border border-slate-800 space-y-1.5">
                   <span className="text-xs font-bold text-slate-300 font-mono flex items-center gap-1.5">
                     <Clock className="w-4 h-4 text-amber-400" />
-                    Service Guarantee & Compliance:
+                    Service Notes:
                   </span>
                   <p className="text-xs text-slate-400 leading-relaxed">
                     {aiResult.specialNotes}
@@ -630,10 +630,10 @@ export const QuoteWizard: React.FC = () => {
               {/* Step 4 Form Input for Customer Submission */}
               <form onSubmit={handleSubmitQuote} className="pt-6 border-t border-slate-800 space-y-4">
                 <h4 className="text-sm font-bold text-white uppercase tracking-wider">
-                  Step 4 — Finalize Quotation & Lock Your Priority Survey
+                  Step 4 — Request a Formal Quotation
                 </h4>
                 <p className="text-xs text-slate-300">
-                  Enter your details to receive an official PDF copy and have our engineering team reach out to schedule an on-site survey.
+                  Enter your details for a PDF and engineering follow-up. A site survey is arranged after project confirmation.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -759,8 +759,8 @@ export const QuoteWizard: React.FC = () => {
               <span className="text-white font-medium capitalize">{selectedService.replace('-', ' ')}</span>
             </div>
             <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-              <span className="text-slate-400">Karachi Resolution SLA:</span>
-              <span className="text-emerald-400 font-semibold">12–24 Hours Guaranteed</span>
+              <span className="text-slate-400">Karachi service terms:</span>
+              <span className="text-emerald-400 font-semibold">By written quotation</span>
             </div>
             <div className="flex items-center justify-between">
               <span className="text-slate-400">Status:</span>

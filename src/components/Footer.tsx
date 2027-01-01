@@ -34,15 +34,15 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCalculator }) => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             
-            {/* Guarantee 1: Karachi 12-24hr SLA */}
+            {/* Guarantee 1: Karachi support */}
             <div className="flex items-start gap-4 p-4 rounded-xl bg-slate-900/50 border border-slate-800">
               <div className="p-2.5 rounded-lg bg-amber-500/10 text-amber-400 shrink-0">
                 <Clock className="w-6 h-6" />
               </div>
               <div>
-                <h4 className="font-bold text-white text-base">Karachi 12–24hr Resolution</h4>
+                <h4 className="font-bold text-white text-base">Karachi CCTV and Network Support</h4>
                 <p className="text-xs text-slate-400 mt-1">
-                  Guaranteed emergency on-site technician response & fault rectification anywhere in Karachi within 12 to 24 hours.
+                  On-site support and response targets are agreed in your written quotation.
                 </p>
               </div>
             </div>
@@ -184,7 +184,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCalculator }) => {
               )}
               <li>
                 <button onClick={() => navigate('reviews')} className="hover:text-amber-400 transition-colors text-left">
-                  Verified Client Reviews
+                  Client Feedback
                 </button>
               </li>
               <li>
@@ -257,7 +257,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCalculator }) => {
             © {new Date().getFullYear()} HUAN Surveillance. All rights reserved.
           </div>
           <div className="flex items-center gap-4 text-[11px]">
-            <span>Karachi 12–24hr SLA Contract Guaranteed</span>
+            <span>Service scope and response by quotation</span>
             <span>•</span>
             <button onClick={() => navigate('company-profile')} className="hover:text-slate-200 underline">
               Company profile

@@ -45,7 +45,7 @@ export const Contact: React.FC = () => {
       cameraCountOrScale: subject,
       budgetTier: 'standard',
       indoorOutdoorRequirement: 'Standard',
-      timeline: isEmergency ? 'URGENT 12-24hr SLA' : 'Standard',
+      timeline: isEmergency ? 'Urgent repair enquiry' : 'Standard',
       additionalNotes: `Subject: ${subject}\nEmergency Request: ${isEmergency ? 'YES (Karachi SLA)' : 'NO'}\nMessage: ${message}`
     });
 
@@ -71,7 +71,7 @@ export const Contact: React.FC = () => {
             Contact HUAN Surveillance Desk
           </h1>
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Need an on-site survey in Karachi or nationwide? Have an emergency repair request? Speak directly with our surveillance systems engineering team.
+            Planning a project or reporting a repair? Speak with our engineering team. Site surveys are arranged after project confirmation.
           </p>
         </div>
       </div>
@@ -88,12 +88,12 @@ export const Contact: React.FC = () => {
                 <Clock className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="font-bold text-base text-white">Karachi 12–24hr SLA Desk</h3>
+                <h3 className="font-bold text-base text-white">Karachi Repair Enquiries</h3>
                 <p className="text-[11px] text-amber-300">Rapid Maintenance & Repair Hotline</p>
               </div>
             </div>
             <p className="text-xs text-slate-200 leading-relaxed">
-              If your existing cameras, NVR, or fiber connection have failed within Karachi, tick the "Emergency 12–24hr SLA" box on the form for expedited dispatch.
+              If your cameras, recorder or fiber connection have failed in Karachi, use the form to flag an urgent enquiry. The team will confirm the available response.
             </p>
             <div className="text-xs font-mono font-bold text-amber-400">
               Direct Emergency Line: {companyStats.primaryPhone}
@@ -290,8 +290,8 @@ export const Contact: React.FC = () => {
                   className="accent-[#E65100] w-4 h-4 rounded mt-0.5 cursor-pointer"
                 />
                 <label htmlFor="emergencySLA" className="cursor-pointer text-xs text-slate-800 dark:text-slate-200">
-                  <strong className="text-amber-500 block">This is an urgent Karachi breakdown (12–24hr SLA required)</strong>
-                  <span>Prioritizes this ticket for immediate on-site technical van dispatch.</span>
+                  <strong className="text-amber-500 block">This is an urgent Karachi breakdown</strong>
+                  <span>Flags the enquiry for review; dispatch and timing are not confirmed by this form.</span>
                 </label>
               </div>
 
