@@ -73,7 +73,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenCalculator }) => {
             </span>
             <span className="hidden md:inline-flex items-center gap-1 text-amber-400">
               <Clock className="w-3.5 h-3.5" />
-              <span>Karachi Guarantee: <strong>{companyStats.karachiResolutionHours || '12\u201324hr'}</strong> Resolution SLA</span>
+              <span>Karachi support terms by quotation</span>
             </span>
             <span className="hidden lg:inline-flex items-center gap-1 text-slate-400">
               <ShieldCheck className="w-3.5 h-3.5 text-blue-400" />
