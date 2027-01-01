@@ -98,7 +98,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       'Customer Foot-Traffic Heatmap & Line Crossing Alarms',
       'Tamper & Video Loss Alert to Owner Phone',
       'Synchronized Multi-Camera Playback',
-      'Karachi 12-24hr Priority Support Included'
+      'Karachi support terms by quotation'
     ],
     imageUrl: 'https://images.unsplash.com/photo-1541888946425-d0fbb18086f6?auto=format&fit=crop&w=800&q=80',
     badge: 'Commercial Pick',
@@ -402,7 +402,7 @@ export const INITIAL_SERVICES = [
       'Encrypted remote monitoring and centralized video management (VMS)'
     ],
     idealFor: 'Commercial facilities, retail outlets, manufacturing sites, and high-density residential properties.',
-    slaNote: 'Guaranteed 12–24 hour on-site resolution for service requests anywhere in Karachi.'
+    slaNote: 'Karachi support scope and response targets are agreed in the written quotation.'
   },
   {
     id: 'fiber-cctv-solutions',
@@ -549,10 +549,10 @@ export const INITIAL_SERVICES = [
       'Unified software integration of CCTV, access control, intercoms, and intrusion alarms',
       'Scheduled preventive maintenance audits, lens cleaning, and focus calibration',
       'Storage integrity verification, firmware security patches, and PSU health checks',
-      'Fixed Karachi SLA: Dedicated service engineer on-site in 12–24 hours with standby loaner units'
+      'On-site support and replacement options as stated in the written quotation'
     ],
     idealFor: 'All commercial, industrial, and institutional facilities requiring zero-downtime security assurance.',
-    slaNote: 'Karachi 12–24hr resolution contract with priority emergency dispatch.'
+    slaNote: 'Karachi response targets and visit coverage as stated in the written quotation.'
   }
 ];
 
@@ -672,21 +672,18 @@ HUAN Surveillance provides complete optical network design, trenching, fusion sp
   {
     id: 'blog-2',
     slug: 'karachi-12-24-hour-service-guarantee-guide',
-    title: 'The Karachi 12–24 Hour Service Guarantee: Why Rapid Resolution Matters for Security',
-    excerpt: 'A broken security camera is a security breach waiting to happen. Discover how HUAN Surveillance enforces a strict 12-24hr on-site resolution turnaround in Karachi.',
+    title: 'Planning CCTV Maintenance and Service Response in Karachi',
+    excerpt: 'What to discuss when agreeing service response and preventive maintenance for a Karachi facility.',
     content: `In the commercial capital of Karachi, business downtime is expensive — and security downtime is dangerous. Whether it is a busy retail pharmacy on Tariq Road, a warehouse in Korangi, or a residence in DHA Phase 8, a malfunctioning camera feed creates an immediate blind spot.
 
 ### The Problem with Traditional CCTV Vendors
 Many contractors install CCTV equipment and disappear when service issues arise. Customers often wait 7 to 14 days for a technician to visit, only to be told the part needs to be sent for repairs.
 
-### HUAN Surveillance\'s 12–24 Hour SLA Commitment
-At HUAN Surveillance, our core operating principle is rapid turnaround. For all registered clients and installed systems within Karachi:
-- **Triage within 2 Hours:** Our technical support desk reviews the ticket, verifies network ping, and identifies whether the fault is software or hardware.
-- **On-Site Field Engineer within 12 to 24 Hours:** A fully equipped technical van arrives with standby replacement cameras, power supplies, connectors, and cable testing tools.
-- **Standby Replacement Unit Policy:** If a camera or NVR requires factory warranty RMA, we install a temporary standby loaner unit immediately so your facility is never unprotected.
+### Defining service response for your site
+Agree when and how to raise a service request, what a response target covers, whether an on-site visit is included, and how parts or replacement equipment are handled. The written quotation sets those terms for the site.
 
 ### Nationwide Service Network
-While Karachi enjoys our fastest 12–24hr guarantee, HUAN delivers complete installation and project support across Lahore, Islamabad, Rawalpindi, Faisalabad, Multan, and Hub.`,
+HUAN delivers installation and project support across Karachi, Lahore, Islamabad, Rawalpindi, Faisalabad, Multan, and Hub.`,
     category: 'Company Policy',
     author: 'HUAN Operations Management',
     date: 'August 10, 2026',
