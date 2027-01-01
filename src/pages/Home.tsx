@@ -10,7 +10,6 @@ import {
   LayoutGrid, 
   Camera, 
   Cable, 
-  Star, 
   FileText, 
   Wrench, 
   Building2, 
@@ -28,16 +27,12 @@ export const Home: React.FC<{ onOpenCalculator?: () => void }> = ({ onOpenCalcul
     navigate, 
     companyStats, companyStatsReady,
     products, 
-    approvedReviews, 
-    averageRating, 
-    totalReviewsCount,
     formatPrice,
     addToCart,
     showToast
   } = useApp();
 
   const packages = (products || []).filter(p => p.isPackage).slice(0, 3);
-  const featuredReviews = (approvedReviews || []).slice(0, 3);
 
   return (
     <div className="space-y-16 sm:space-y-24">
@@ -60,7 +55,7 @@ export const Home: React.FC<{ onOpenCalculator?: () => void }> = ({ onOpenCalcul
 
             <span className="inline-flex items-center gap-1.5 bg-amber-500/10 text-amber-400 text-xs font-semibold px-3.5 py-1.5 rounded-full border border-amber-500/30">
               <Clock className="w-3.5 h-3.5" />
-              Karachi 12–24hr Service Resolution SLA
+              Karachi support terms by quotation
             </span>
 
             <span className="inline-flex items-center gap-1.5 bg-slate-800/80 text-slate-300 text-xs font-medium px-3 py-1.5 rounded-full border border-slate-700">
@@ -150,7 +145,7 @@ export const Home: React.FC<{ onOpenCalculator?: () => void }> = ({ onOpenCalcul
                     </span>
                   </div>
                   <span className="font-mono text-[10px] text-slate-400">
-                    {companyStatsReady ? `SLA: ${companyStats.uptimeSLA}` : 'Service scope by quotation'}
+                    Service scope by quotation
                   </span>
                 </div>
 
@@ -183,9 +178,9 @@ export const Home: React.FC<{ onOpenCalculator?: () => void }> = ({ onOpenCalcul
                   <div className="bg-[#061523] p-3.5 rounded-xl border border-slate-800">
                     <span className="text-[11px] text-slate-400">Karachi Response</span>
                     <div className="text-xl font-black text-amber-400 font-mono mt-0.5">
-                      {companyStatsReady ? `${companyStats.karachiResolutionHours} hrs` : 'By quote'}
+                      By quote
                     </div>
-                    <span className="text-[10px] text-slate-500">Service Guarantee SLA</span>
+                    <span className="text-[10px] text-slate-500">Response targets set for your site</span>
                   </div>
                 </div>
 
@@ -213,7 +208,7 @@ export const Home: React.FC<{ onOpenCalculator?: () => void }> = ({ onOpenCalcul
         </div>
       </section>
 
-      {/* ================= NATIONWIDE & KARACHI 12–24HR SERVICE PROMISE SECTION ================= */}
+      {/* ================= KARACHI SUPPORT SECTION ================= */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="bg-gradient-to-r from-[#0E3A5C] to-[#0A263D] text-white rounded-3xl p-8 sm:p-12 border border-slate-700 shadow-xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -225,21 +220,21 @@ export const Home: React.FC<{ onOpenCalculator?: () => void }> = ({ onOpenCalcul
               </div>
 
               <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
-                Zero Extended Downtime: 12–24 Hour Service Resolution in Karachi
+                CCTV and Network Support in Karachi
               </h2>
 
               <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
-                When a security camera or recording feed goes offline, your business becomes vulnerable. Unlike traditional contractors who take weeks to respond, HUAN Surveillance contractually guarantees on-site technical resolution and standby replacement equipment within <strong>12 to 24 hours</strong> for all installations across Karachi.
+                Tell us what is offline or needs maintenance. Response targets, visit coverage and any replacement arrangements are agreed in your written quotation.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs text-slate-200">
                 <div className="flex items-center gap-2">
                   <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Direct Karachi Technical Mobile Van Dispatch</span>
+                  <span>On-site troubleshooting as quoted</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Temporary Standby Camera / NVR Loan Units</span>
+                  <span>Parts and replacement options as quoted</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
@@ -257,9 +252,9 @@ export const Home: React.FC<{ onOpenCalculator?: () => void }> = ({ onOpenCalcul
                 <Clock className="w-8 h-8" />
               </div>
               <div>
-                <span className="text-3xl font-black text-white font-mono">12-24h</span>
+                <span className="text-3xl font-black text-white font-mono">By quote</span>
                 <span className="text-xs uppercase tracking-widest block text-slate-300 font-semibold mt-1">
-                  Guaranteed SLA
+                  Project-specific service terms
                 </span>
               </div>
               <button
@@ -542,72 +537,6 @@ export const Home: React.FC<{ onOpenCalculator?: () => void }> = ({ onOpenCalcul
         </div>
       </section>
 
-      {/* ================= VERIFIED REVIEWS & SOCIAL PROOF ================= */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-          <div>
-            <div className="flex items-center gap-2 text-amber-400 mb-1">
-              <div className="flex items-center">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
-                ))}
-              </div>
-              <span className="font-bold text-slate-900 dark:text-white text-sm">
-                {averageRating} / 5.0 Rating
-              </span>
-              <span className="text-xs text-slate-500">
-                (Based on {totalReviewsCount} verified clients)
-              </span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-white">
-              Trusted by Pakistan's Leading Sectors
-            </h2>
-          </div>
-
-          <button
-            onClick={() => navigate('reviews')}
-            className="text-xs font-bold uppercase tracking-wider text-[#0E3A5C] dark:text-amber-400 hover:underline flex items-center gap-1 cursor-pointer"
-          >
-            <span>Read All Verified Reviews</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {featuredReviews.map((rev) => (
-            <div
-              key={rev.id}
-              className="bg-white dark:bg-[#081827] rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between space-y-4"
-            >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center text-amber-400">
-                    {[...Array(rev.rating)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
-                    ))}
-                  </div>
-                  <span className="text-[10px] font-mono text-slate-400">{rev.date}</span>
-                </div>
-
-                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed italic">
-                  "{rev.comment}"
-                </p>
-              </div>
-
-              <div className="border-t border-slate-100 dark:border-slate-800 pt-3 flex items-center justify-between text-xs">
-                <div>
-                  <h4 className="font-bold text-slate-900 dark:text-white">{rev.authorName}</h4>
-                  <p className="text-[11px] text-slate-500">{rev.companyOrRole}</p>
-                  <p className="text-[10px] text-slate-400 font-mono">{rev.city}</p>
-                </div>
-                <span className="text-[10px] bg-emerald-500/10 text-emerald-500 dark:text-emerald-400 px-2 py-0.5 rounded font-medium">
-                  Verified
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
 
     </div>
   );

@@ -26,13 +26,12 @@ export const Cart: React.FC = () => {
     submitQuoteLead, 
     navigate,
     showToast,
-    companyStats
   } = useApp();
 
   const [customerName, setCustomerName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [city, setCity] = useState('Karachi (24-36hr SLA)');
+  const [city, setCity] = useState('Karachi');
   const [siteAddress, setSiteAddress] = useState('');
   const [notes, setNotes] = useState('');
   const [submittedLeadId, setSubmittedLeadId] = useState<string | null>(null);
@@ -75,7 +74,7 @@ export const Cart: React.FC = () => {
         infrastructurePlan: 'Standard cabling & installation for selected components.',
         recommendedTier: 'Custom Cart Solution',
         estimatedPriceRangePKR: cartTotal > 0 ? formatPrice(cartTotal) : 'Formal Custom Quotation Required',
-        specialNotes: `Includes Karachi ${companyStats.karachiResolutionHours || '24–36'}hr resolution guarantee and hardware warranty as confirmed in the final quotation.`
+        specialNotes: 'Service response, visit coverage and hardware warranty as confirmed in the final quotation.'
       }
     });
 
@@ -265,7 +264,7 @@ export const Cart: React.FC = () => {
           
           <div className="space-y-1 border-b border-slate-200 dark:border-slate-800 pb-4">
             <h3 className="font-bold text-base text-slate-900 dark:text-white">
-              Request Formal Quotation & Site Survey
+              Request Formal Quotation
             </h3>
             <p className="text-xs text-slate-500">
               Submit your cart for final pricing approval and on-site scheduling.
@@ -282,11 +281,11 @@ export const Cart: React.FC = () => {
             </div>
             <div className="flex justify-between text-slate-600 dark:text-slate-400">
               <span>On-Site Survey:</span>
-              <span className="font-semibold text-emerald-500">FREE in Karachi</span>
+              <span className="font-semibold text-emerald-500">After project confirmation</span>
             </div>
             <div className="flex justify-between text-slate-600 dark:text-slate-400">
-              <span>Karachi Resolution SLA:</span>
-              <span className="text-amber-500 font-medium">24–36 Hours Guaranteed</span>
+              <span>Karachi service terms:</span>
+              <span className="text-amber-500 font-medium">By written quotation</span>
             </div>
 
             <div className="border-t border-slate-200 dark:border-slate-800 pt-3 flex justify-between items-baseline">

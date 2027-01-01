@@ -58,7 +58,7 @@ export const CompanyProfile: React.FC = () => {
     {
       num: 2,
       title: 'Site Survey',
-      desc: 'Conducting microscopic on-site layout inspections, signal testing, wireless line-of-sight analysis, and critical technical evaluations.'
+      desc: 'After project confirmation, an on-site inspection can define layout, signal testing and other technical requirements.'
     },
     {
       num: 3,
@@ -190,7 +190,7 @@ export const CompanyProfile: React.FC = () => {
                 onClick={() => navigate('contact')}
                 className="inline-flex items-center gap-2 bg-slate-800/80 hover:bg-slate-800 text-white text-xs font-semibold px-5 py-3.5 rounded-xl border border-slate-700 transition-colors cursor-pointer"
               >
-                <span>Request Site Survey / RFP</span>
+                <span>Discuss Project / RFP</span>
                 <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
               </button>
             </div>
@@ -218,7 +218,7 @@ export const CompanyProfile: React.FC = () => {
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-slate-400">Karachi SLA:</span>
-                <span className="font-bold text-amber-400">{companyStats.karachiResolutionHours || '12\u201324hr'} Resolution</span>
+                <span className="font-bold text-amber-400">Terms by quotation</span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-slate-400">Notable Defense Client:</span>
@@ -450,7 +450,7 @@ export const CompanyProfile: React.FC = () => {
               Get In Touch
             </h2>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Contact our engineering and consultation desk today to schedule a comprehensive structural risk assessment or a detailed technical site survey.
+              Contact our engineering team to discuss your project. Site surveys are arranged after project confirmation.
             </p>
 
             <div className="space-y-3 pt-2 text-xs">
